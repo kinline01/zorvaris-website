@@ -493,7 +493,7 @@
         { title: 'Studio', kind: 'Page', url: 'studio.html', k: 'studio simulator preview try design builder demo' },
         { title: 'Features', kind: 'Page', url: 'features.html', k: 'features included hosting security support' },
         { title: 'Email and domain', kind: 'Page', url: 'email.html', k: 'email domain microsoft 365 outlook mailbox mailboxes teams onedrive' },
-        { title: 'Start a project', kind: 'Page', url: 'start.html', k: 'start contact quote brief price cost hire' },
+        { title: 'Get a quote', kind: 'Page', url: 'quote.html', k: 'start project contact quote brief price cost hire' },
         { title: 'Microsoft 365 email', kind: 'Email', url: 'email.html', k: 'microsoft 365 office outlook 300' },
         { title: 'Your own domain', kind: 'Email', url: 'email.html#builder', k: 'domain name address .ca .com' },
         { title: 'Up to 300 mailboxes', kind: 'Email', url: 'email.html#builder', k: 'mailboxes users staff team 300' },

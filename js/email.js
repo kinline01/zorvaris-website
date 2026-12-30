@@ -38,7 +38,7 @@
       note.textContent = view === 'list'
         ? (rows.length > 8 ? `Showing 8 of ${rows.length} addresses. ` : '') + (spare > 0 ? `${people.length} named, ${spare} spare ${spare === 1 ? 'mailbox' : 'mailboxes'} for people you add later.` : spare < 0 ? `You listed ${people.length} people, so we would set up at least ${people.length} mailboxes.` : 'One mailbox for each person listed.')
         : view === 'sig' ? 'A sample signature and card using your domain. Names and numbers are placeholders.' : 'Sample messages for illustration. Your mail runs in Outlook through Microsoft 365.';
-      go.href = 'start.html#m=' + Math.max(n, people.length) + '&w=' + encodeURIComponent(d);
+      go.href = 'quote.html#m=' + Math.max(n, people.length) + '&w=' + encodeURIComponent(d);
       if (handoff) ZV.handoff(stage, { hold: 320 });
     }
     [dom, team].forEach((el) => el.addEventListener('input', () => draw(false)));

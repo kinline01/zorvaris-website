@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a quote | Zorvaris</title>
+<meta name="description" content="Answer three quick questions about your website, store, scheduling or email and get a quote back.">
+<meta name="theme-color" content="#f3f4f0">
+<meta property="og:title" content="Get a quote | Zorvaris">
+<meta property="og:description" content="Answer three quick questions about your website, store, scheduling or email and get a quote back.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="base.css?v=0ac34ec3">
+<link rel="stylesheet" href="style.css?v=9cc97ee7">
+<script src="js/data.js?v=14a1a54f" defer></script>
+<script src="js/preview.js?v=40e4717c" defer></script>
+<script src="js/ui.js?v=50728819" defer></script>
+<script src="js/quote.js?v=86de3ee3" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="wordmark" href="index.html" aria-label="Zorvaris home">Zorvaris<i></i></a>
+    <nav class="nav" aria-label="Main"><span class="nav-glider" aria-hidden="true"></span><ul role="list"><li><a href="themes.html">Themes</a></li><li><a href="studio.html">Studio</a></li><li><a href="features.html">Features</a></li><li><a href="email.html">Email and domain</a></li></ul></nav>
+    <div class="header-tools">
+      <div class="search" data-site-search role="search">
+        <div class="search-box"><button type="button" class="search-btn" aria-label="Search the site" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><input class="search-input" type="search" placeholder="Search themes, features, email" aria-label="Search the site" autocomplete="off"></div>
+        <div class="search-results" hidden></div>
+      </div>
+      <a class="btn btn-lime btn-sm cta" data-magnetic href="quote.html"><span class="btn-label">Get a quote</span></a>
+      <button type="button" class="btn-icon burger" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="nav-menu" class="menu menu-nav" hidden><a role="menuitem" href="index.html">Home</a><a role="menuitem" href="themes.html">Themes</a><a role="menuitem" href="studio.html">Studio</a><a role="menuitem" href="features.html">Features</a><a role="menuitem" href="email.html">Email and domain</a><a role="menuitem" class="menu-cta" href="quote.html">Get a quote</a></div>
+<main id="main">
+<div class="wrap quote">
+  <div class="quote-intro">
+    <h1 class="page-title">Get a quote.</h1>
+    <p class="lede">Three quick questions, about a minute. We read it ourselves and write back with a price.</p>
+  </div>
+  <div class="surface quote-card">
+    <div class="quote-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <form id="q-form" novalidate>
+      <p class="q-attached" id="q-design" hidden></p>
+      <fieldset class="q-step" data-step="0">
+        <legend><h2 tabindex="-1">What do you need?</h2></legend>
+        <p class="muted">Tap everything that fits.</p>
+        <div class="q-needs" id="q-needs"></div>
+        <p class="error" id="q-needs-err" role="alert" hidden>Pick at least one. "Not sure yet" is fine.</p>
+      </fieldset>
+      <fieldset class="q-step" data-step="1" hidden>
+        <legend><h2 tabindex="-1">About the business</h2></legend>
+        <div class="field"><label for="q-biz">Business name</label><input class="input" id="q-biz" type="text" maxlength="80" autocomplete="organization" aria-describedby="q-biz-err"><span class="error" id="q-biz-err" hidden>Please add the business name.</span></div>
+        <div class="group"><div class="label" id="l-type">What kind of business?</div><div class="q-chips" id="q-type" role="radiogroup" aria-labelledby="l-type"></div></div>
+        <div class="group"><div class="label" id="l-team">How many people need an email address?</div><div class="q-chips" id="q-team" role="radiogroup" aria-labelledby="l-team"></div></div>
+        <div class="group"><div class="label" id="l-when">When would you like it ready?</div><div class="q-chips" id="q-when" role="radiogroup" aria-labelledby="l-when"></div></div>
+      </fieldset>
+      <fieldset class="q-step" data-step="2" hidden>
+        <legend><h2 tabindex="-1">Where do we send the quote?</h2></legend>
+        <div class="grid-2">
+          <div class="field"><label for="q-name">Your name</label><input class="input" id="q-name" type="text" maxlength="80" autocomplete="name" aria-describedby="q-name-err"><span class="error" id="q-name-err" hidden>Please add your name.</span></div>
+          <div class="field"><label for="q-email">Email</label><input class="input" id="q-email" type="email" maxlength="120" autocomplete="email" aria-describedby="q-email-err"><span class="error" id="q-email-err" hidden>Please check the email address.</span></div>
+        </div>
+        <div class="field"><label for="q-phone">Phone <span class="muted q-opt">(optional, if you would rather get a call)</span></label><input class="input" id="q-phone" type="tel" maxlength="40" autocomplete="tel"></div>
+        <div class="field"><label for="q-note">Anything else? <span class="muted q-opt">(optional)</span></label><textarea class="textarea" id="q-note" rows="3" maxlength="1200" placeholder="A site you like, your current website, a deadline"></textarea></div>
+        <input type="checkbox" id="q-hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="q-hp">
+      </fieldset>
+      <div class="brief-nav">
+        <button type="button" class="btn btn-line" id="q-back" hidden>Back</button><span></span>
+        <button type="submit" class="btn btn-lime" id="q-next">Next</button>
+      </div>
+      <p class="small muted" id="q-privacy" hidden>We only use these details to reply to you.</p>
+    </form>
+    <div id="q-done" hidden class="stack" tabindex="-1">
+      <h2 id="q-done-h"></h2>
+      <p class="lede" id="q-done-p"></p>
+      <div id="q-manual" hidden class="stack"><div class="brief-text" id="q-text"></div><div class="row"><a class="btn btn-lime" id="q-mail" href="mailto:support@zorvaris.ca">Open my email app</a><button type="button" class="btn btn-line" id="q-copy">Copy the request</button></div></div>
+      <p><a class="link" href="studio.html">Try a design in the Studio</a></p>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer class="footer on-ink">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack">
+        <a class="wordmark" href="index.html" aria-label="Zorvaris home">Zorvaris<i></i></a>
+        <p class="small" style="color:#c9cec9;max-width:38ch">Websites, domains and Microsoft 365 email for small businesses. Based in Greater Sudbury, Ontario.</p>
+        <p><a class="link" href="mailto:support@zorvaris.ca">support@zorvaris.ca</a></p>
+      </div>
+      <nav aria-label="Explore"><h2>Explore</h2><ul role="list"><li><a href="themes.html">Themes</a></li><li><a href="studio.html">Studio</a></li><li><a href="features.html">Features</a></li><li><a href="email.html">Email and domain</a></li></ul></nav>
+      <nav aria-label="Get started"><h2>Get started</h2><ul role="list"><li><a href="quote.html">Get a quote</a></li><li><a href="features.html#picker">Which site do I need?</a></li><li><a href="features.html#faq">Questions</a></li><li><a href="email.html#builder">Plan your mailboxes</a></li></ul></nav>
+    </div>
+    <div class="footer-legal">
+      <p>&copy; 2026 Zorvaris. All rights reserved.</p>
+      <p>Microsoft, Microsoft 365, Outlook, Teams, OneDrive, Word, Excel and PowerPoint are trademarks of the Microsoft group of companies. Zorvaris is an independent business and is not affiliated with, sponsored by or endorsed by Microsoft.</p>
+      <p>Websites shown in previews use sample business names, photos, reviews and prices for illustration only.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

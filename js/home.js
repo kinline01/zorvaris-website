@@ -5,9 +5,9 @@
 
     /* ---- hero mini simulator ---- */
     const state = ZV.defaultState();
-    ZV.applyTheme(state, 'ember'); state.industry = 'trades';
+    let picked = false;
     const pvf = $('#mini-pvf'), inner = $('#mini-in'), url = $('#mini-url'), open = $('#mini-open');
-    const picks = ['ember', 'atlas', 'linen', 'marquee', 'harbor', 'keystone', 'pixel', 'mono'];
+    const picks = ['parade', 'atelier', 'kettle', 'stillwater', 'tempo', 'supper', 'ember', 'keystone'];
     function draw(handoff) {
       inner.innerHTML = ZV.renderSite(state);
       inner.scrollTop = 0;
@@ -23,7 +23,7 @@
 
     const indBox = $('#mini-ind');
     indBox.innerHTML = Object.entries(ZV.industries).map(([k, v]) => `<button class="pill" data-value="${k}" aria-checked="${k === state.industry}">${v.label}</button>`).join('');
-    ZV.pills(indBox, (v) => { state.industry = v; draw(true); });
+    const indPills = ZV.pills(indBox, (v) => { state.industry = v; picked = true; ZV.applyTheme(state, ZV.matchTheme(v)); markTheme(); draw(true); });
 
     const sw = $('#mini-themes');
     sw.innerHTML = picks.map((id) => {
@@ -32,9 +32,11 @@
     }).join('');
     sw.addEventListener('click', (e) => {
       const b = e.target.closest('.swatch'); if (!b) return;
-      $$('.swatch', sw).forEach((x) => x.setAttribute('aria-checked', x === b ? 'true' : 'false'));
-      ZV.applyTheme(state, b.dataset.theme); draw(true);
+      ZV.applyTheme(state, b.dataset.theme); markTheme();
+      if (!picked) { state.industry = ZV.themes.find((x) => x.id === state.theme).industry; indPills.set(state.industry, true); }
+      draw(true);
     });
+    const markTheme = () => $$('.swatch', sw).forEach((x) => x.setAttribute('aria-checked', x.dataset.theme === state.theme ? 'true' : 'false'));
     let nameT;
     $('#mini-name').addEventListener('input', (e) => { state.name = e.target.value; clearTimeout(nameT); nameT = setTimeout(() => draw(false), 60); });
     draw(false);

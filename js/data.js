@@ -14,6 +14,7 @@
     forest: { name: 'Forest', a: '#1f5a3c', bg: '#f3f0e6', ink: '#17231b', sf: '#fffdf6', da: '#7fc79c', dbg: '#0e1711', dink: '#e9f0e6', dsf: '#17241b' },
     volt: { name: 'Volt', a: '#b5e61d', bg: '#f3f4ee', ink: '#121410', sf: '#ffffff', da: '#c6f432', dbg: '#0c0e0a', dink: '#f1f4e8', dsf: '#191c14' },
     plum: { name: 'Plum', a: '#8a3862', bg: '#faf3f3', ink: '#2a1620', sf: '#ffffff', da: '#e08bb4', dbg: '#170d12', dink: '#f7e9ee', dsf: '#24151c' },
+    blaze: { name: 'Blaze', a: '#ff5a1f', bg: '#ffffff', ink: '#1c0f3a', sf: '#f3eefb', da: '#ff7a45', dbg: '#1c0f3a', dink: '#faf5ff', dsf: '#2b1b52' },
     sand: { name: 'Sand', a: '#946c3c', bg: '#f3efe7', ink: '#221e18', sf: '#fffdf8', da: '#d6b182', dbg: '#161513', dink: '#efe9df', dsf: '#22201c' },
   };
 
@@ -27,6 +28,12 @@
   };
 
   ZV.layouts = {
+    store: { name: 'Storefront', note: 'Full-width campaign photo with products you can add to a cart', kind: 'store' },
+    lookbook: { name: 'Lookbook', note: 'Fashion-style headline with offset photos', kind: 'store' },
+    product: { name: 'Product', note: 'One product, front and centre, with options', kind: 'store' },
+    booker: { name: 'Booking', note: 'A live calendar beside the headline', kind: 'booking' },
+    classes: { name: 'Timetable', note: 'Daily schedule with spots left', kind: 'booking' },
+    table: { name: 'Reserve', note: 'Full photo with a reservation bar', kind: 'booking' },
     split: { name: 'Split', note: 'Words left, photo right' },
     cover: { name: 'Cover', note: 'Full-width photo behind the headline' },
     editorial: { name: 'Editorial', note: 'Centred headline, wide photo below' },
@@ -36,23 +43,82 @@
   };
 
   ZV.themes = [
+    { id: 'parade', name: 'Parade', layout: 'store', palette: 'cobalt', font: 'bold', radius: 'soft', dark: false, industry: 'retail', on: ['store'], tags: ['store', 'retail'], blurb: 'A proper shopfront. Big photo, products right behind it, cart that works.' },
+    { id: 'stillwater', name: 'Stillwater', layout: 'booker', palette: 'sage', font: 'friendly', radius: 'round', dark: false, industry: 'clinic', on: ['booking'], tags: ['booking', 'wellness'], blurb: 'The calendar is the first thing people see. Pick a time, done.' },
+    { id: 'atelier', name: 'Atelier', layout: 'lookbook', palette: 'ink', font: 'sharp', radius: 'sharp', dark: false, industry: 'fashion', on: ['store'], tags: ['store', 'retail'], blurb: 'Oversized type and offset photos for clothing worth looking at.' },
+    { id: 'tempo', name: 'Tempo', layout: 'classes', palette: 'volt', font: 'sharp', radius: 'sharp', dark: true, industry: 'fitness', on: ['booking'], tags: ['booking', 'wellness'], blurb: 'Today\'s classes, who is coaching and how many spots are left.' },
+    { id: 'kettle', name: 'Kettle', layout: 'product', palette: 'blaze', font: 'bold', radius: 'round', dark: false, industry: 'coffee', on: ['store'], tags: ['store', 'food'], blurb: 'One great product, loud colour and a subscribe button.' },
+    { id: 'supper', name: 'Supper', layout: 'table', palette: 'tomato', font: 'editorial', radius: 'sharp', dark: true, industry: 'restaurant', on: ['booking'], tags: ['booking', 'food'], blurb: 'The room, the food and a table for two at seven.' },
+    { id: 'chairside', name: 'Chairside', layout: 'booker', palette: 'plum', font: 'classic', radius: 'soft', dark: true, industry: 'salon', on: ['booking', 'store'], tags: ['booking', 'store', 'beauty'], blurb: 'Book the chair, then sell the shampoo.' },
+    { id: 'depot', name: 'Depot', layout: 'store', palette: 'signal', font: 'sharp', radius: 'sharp', dark: true, industry: 'auto', on: ['store', 'booking'], tags: ['store', 'booking', 'auto'], blurb: 'Parts on the shelf and bays on the calendar, in one site.' },
     { id: 'atlas', name: 'Atlas', layout: 'split', palette: 'cobalt', font: 'modern', radius: 'soft', dark: false, industry: 'professional', tags: ['professional', 'services'], blurb: 'Calm and exact. Made for firms that sell trust.' },
     { id: 'ember', name: 'Ember', layout: 'cover', palette: 'ember', font: 'bold', radius: 'sharp', dark: false, industry: 'trades', tags: ['trades', 'services'], blurb: 'Big photo, big headline, phone number up top.' },
-    { id: 'linen', name: 'Linen', layout: 'editorial', palette: 'sage', font: 'editorial', radius: 'soft', dark: false, industry: 'salon', tags: ['beauty', 'wellness'], blurb: 'Soft serif type with room to breathe.' },
+    { id: 'linen', name: 'Linen', layout: 'editorial', palette: 'sage', font: 'editorial', radius: 'soft', dark: false, industry: 'salon', on: ['booking'], tags: ['booking', 'beauty', 'wellness'], blurb: 'Soft serif type with room to breathe.' },
     { id: 'marquee', name: 'Marquee', layout: 'bold', palette: 'tomato', font: 'sharp', radius: 'sharp', dark: false, industry: 'restaurant', tags: ['food', 'retail'], blurb: 'A loud headline for places with a line out the door.' },
-    { id: 'mono', name: 'Mono', layout: 'minimal', palette: 'ink', font: 'modern', radius: 'sharp', dark: false, industry: 'retail', tags: ['retail', 'professional'], blurb: 'Black, white and your products. Nothing else.' },
-    { id: 'harbor', name: 'Harbor', layout: 'stack', palette: 'teal', font: 'friendly', radius: 'round', dark: false, industry: 'fitness', tags: ['wellness', 'services'], blurb: 'Rounded and friendly, with booking front and centre.' },
+    { id: 'mono', name: 'Mono', layout: 'minimal', palette: 'ink', font: 'modern', radius: 'sharp', dark: false, industry: 'retail', on: ['store'], tags: ['store', 'retail', 'professional'], blurb: 'Black, white and your products. Nothing else.' },
+    { id: 'harbor', name: 'Harbor', layout: 'stack', palette: 'teal', font: 'friendly', radius: 'round', dark: false, industry: 'fitness', on: ['booking'], tags: ['booking', 'wellness', 'services'], blurb: 'Rounded and friendly, with booking front and centre.' },
     { id: 'keystone', name: 'Keystone', layout: 'split', palette: 'gold', font: 'classic', radius: 'soft', dark: true, industry: 'realestate', tags: ['professional', 'realestate'], blurb: 'Dark navy and gold for listings that deserve a frame.' },
     { id: 'torque', name: 'Torque', layout: 'cover', palette: 'signal', font: 'sharp', radius: 'sharp', dark: true, industry: 'auto', tags: ['trades', 'auto'], blurb: 'Shop-floor contrast with a red you cannot miss.' },
     { id: 'orchard', name: 'Orchard', layout: 'editorial', palette: 'forest', font: 'classic', radius: 'soft', dark: false, industry: 'restaurant', tags: ['food', 'wellness'], blurb: 'Deep green and a classic serif for menus worth reading.' },
     { id: 'pixel', name: 'Pixel', layout: 'bold', palette: 'volt', font: 'bold', radius: 'round', dark: true, industry: 'professional', tags: ['professional', 'services'], blurb: 'Dark, sharp and a little electric.' },
-    { id: 'bloom', name: 'Bloom', layout: 'stack', palette: 'plum', font: 'editorial', radius: 'round', dark: false, industry: 'salon', tags: ['beauty', 'retail'], blurb: 'Warm plum tones and a soft card layout.' },
+    { id: 'bloom', name: 'Bloom', layout: 'stack', palette: 'plum', font: 'editorial', radius: 'round', dark: false, industry: 'salon', on: ['booking'], tags: ['booking', 'beauty', 'retail'], blurb: 'Warm plum tones and a soft card layout.' },
     { id: 'granite', name: 'Granite', layout: 'minimal', palette: 'sand', font: 'sharp', radius: 'sharp', dark: true, industry: 'trades', tags: ['trades', 'realestate'], blurb: 'Stone neutrals for builders who let the work talk.' },
   ];
 
-  ZV.tagLabels = { trades: 'Trades', food: 'Food', beauty: 'Beauty', retail: 'Retail', professional: 'Professional', wellness: 'Wellness', services: 'Services', realestate: 'Real estate', auto: 'Auto' };
+  ZV.tagLabels = { store: 'Online stores', booking: 'Booking', trades: 'Trades', food: 'Food', beauty: 'Beauty', retail: 'Retail', professional: 'Professional', wellness: 'Wellness', services: 'Services', realestate: 'Real estate', auto: 'Auto' };
 
   ZV.industries = {
+    fashion: {
+      label: 'Clothing', name: 'Alder Row Clothing', short: 'Alder Row', domain: 'alderrow.ca',
+      eyebrow: 'Winter collection', h1: 'Everyday clothes built for long winters.', svc: 'Shop by category',
+      sub: 'Heavy cotton, proper wool and hardware that lasts. Cut in small runs and sent out within two days.',
+      cta: 'Shop the collection', cta2: 'Browse categories', phone: '(705) 555-0184',
+      services: [
+        { t: 'Outerwear', d: 'Washed canvas and denim jackets with room for a sweater.', p: 'From $148' },
+        { t: 'Knits and sweats', d: 'Heavyweight cotton that keeps its shape.', p: 'From $78' },
+        { t: 'Footwear', d: 'Plain leather sneakers you can resole.', p: 'From $135' },
+        { t: 'Bags', d: 'Waxed canvas totes for groceries or a weekend.', p: 'From $64' },
+      ],
+      about: 'We make a small collection twice a year and restock the pieces people keep wearing. Every item lists its fabric weight and fit so you can order the right size once.',
+      reviews: ['The jacket fits exactly like the size guide said it would.', 'Second winter in the same sweatshirt and it still looks new.'],
+      products: [{ t: 'Heavy crewneck', p: 78 }, { t: 'Washed chore jacket', p: 148 }, { t: 'Canvas tote', p: 64 }, { t: 'Court sneaker', p: 135 }], pics: true, sizes: ['S', 'M', 'L', 'XL'],
+      big: ['Made for', 'the cold walk.'], book: [{ t: 'Styling session', m: '45 min', p: 'Free' }, { t: 'Alterations', m: '20 min', p: '$25' }, { t: 'Private shopping', m: '60 min', p: 'Free' }],
+      hours: 'Mon to Sat, 10:00 to 6:00',
+    },
+    coffee: {
+      label: 'Coffee', name: 'Night Shift Coffee Roasters', short: 'Night Shift', domain: 'nightshiftcoffee.ca',
+      eyebrow: 'Roasted Tuesday, shipped Wednesday', h1: 'Coffee for people who mean it.', svc: 'How we roast',
+      sub: 'Dark chocolate, burnt orange and a long finish. Roasted in small batches and mailed the next day.',
+      cta: 'Shop coffee', cta2: 'How we roast', phone: '(705) 555-0131',
+      services: [
+        { t: 'Small batches', d: 'Twelve kilos at a time, tasted before anything is bagged.', p: 'From $21' },
+        { t: 'Subscriptions', d: 'Every one, two or four weeks. Skip whenever you like.', p: 'Save 10%' },
+        { t: 'Wholesale', d: 'Beans, training and grinder setup for cafes and offices.', p: 'By quote' },
+        { t: 'Tasting nights', d: 'Four coffees, one long table, every second Thursday.', p: '$18' },
+      ],
+      about: 'Night Shift started with a second-hand roaster and a day job. We still roast in the evenings, and we still print the roast date on every bag.',
+      reviews: ['The first subscription I have never thought about cancelling.', 'Arrived two days after it was roasted. You can taste it.'],
+      products: [{ t: 'Overtime Espresso', p: 22 }, { t: 'Last Call Decaf', p: 21 }, { t: 'Glass dripper set', p: 54 }, { t: 'Stoneware cup', p: 26 }], pics: true, sizes: ['Whole bean', 'Ground'],
+      big: ['Stay up.', 'Drink better.'], book: [{ t: 'Tasting night', m: '90 min', p: '$18' }, { t: 'Brewing class', m: '60 min', p: '$35' }, { t: 'Wholesale call', m: '20 min', p: 'Free' }],
+      hours: 'Mon to Sat, 7:00 to 4:00',
+    },
+    clinic: {
+      label: 'Clinic', name: 'Riverbend Physio and Massage', short: 'Riverbend', domain: 'riverbendphysio.ca',
+      eyebrow: 'Physiotherapy and massage', h1: 'Feel better by the end of the week.', svc: 'Treatments',
+      sub: 'One-to-one treatment with the same therapist each visit. Evening appointments and direct billing.',
+      cta: 'Book an appointment', cta2: 'See treatments', phone: '(705) 555-0172',
+      services: [
+        { t: 'Physiotherapy', d: 'Assessment, hands-on treatment and a plan you can follow at home.', p: '$110' },
+        { t: 'Massage therapy', d: 'Registered therapists, 45 to 90 minutes.', p: 'From $95' },
+        { t: 'Sports injuries', d: 'Get back on the ice or the trail without guessing.', p: '$110' },
+        { t: 'Desk pain', d: 'Necks, shoulders and lower backs that sit all day.', p: '$110' },
+      ],
+      about: 'Riverbend is a four-room clinic. Appointments start on time, notes follow you between therapists, and we tell you when you no longer need us.',
+      reviews: ['Booked at 11 at night, seen the next afternoon.', 'Three visits and I was sleeping through again.'],
+      products: [{ t: 'Gift card', p: 100 }, { t: 'Massage package', p: 425 }, { t: 'Home exercise plan', p: 60 }, { t: 'Virtual visit', p: 80 }], pics: false,
+      big: ['Move well.', 'Sleep well.'], book: [{ t: 'Physiotherapy', m: '45 min', p: '$110' }, { t: 'Massage', m: '60 min', p: '$115' }, { t: 'First assessment', m: '60 min', p: '$130' }],
+      hours: 'Mon to Sat, 8:00 to 8:00',
+    },
     trades: {
       label: 'Trades', name: 'Birch & Level Renovations', short: 'Birch & Level', domain: 'birchandlevel.ca',
       eyebrow: 'Kitchens, baths and basements', h1: 'Renovations finished on the day we promised.',
@@ -66,7 +132,8 @@
       ],
       about: 'We are a small crew of carpenters and tilers. You get a written scope, a fixed price and a schedule, and we send a photo update at the end of every working day.',
       reviews: ['Showed up when they said they would and left the house cleaner than they found it.', 'The quote matched the final bill to the dollar.'],
-      products: ['Gift card', 'Site visit', 'Design consult', 'Maintenance plan'],
+      products: [{"t": "Gift card", "p": 100}, {"t": "Site visit", "p": 95}, {"t": "Design consult", "p": 150}, {"t": "Maintenance plan", "p": 240}], pics: false,
+      big: ["Built right.", "On time."], book: [{"t": "Estimate visit", "m": "45 min", "p": "Free"}, {"t": "Design consult", "m": "60 min", "p": "$150"}, {"t": "Small repair", "m": "2 hours", "p": "$190"}],
       hours: 'Mon to Fri, 7:30 to 5:00',
     },
     restaurant: {
@@ -82,7 +149,8 @@
       ],
       about: 'We opened with one pasta roller and a borrowed oven. The menu is still short on purpose: a few dishes, cooked well, with produce from growers we know by name.',
       reviews: ['The cacio e pepe is the reason we keep coming back.', 'Booked online at 4, sat down at 6. Easy.'],
-      products: ['Fresh pasta kit', 'House tomato sauce', 'Gift card', 'Focaccia loaf'],
+      products: [{"t": "Fresh pasta kit", "p": 24}, {"t": "House tomato sauce", "p": 11}, {"t": "Rosemary focaccia", "p": 9}, {"t": "Olive oil, 500 ml", "p": 22}], pics: true,
+      big: ["Come hungry.", "Stay late."], book: [{"t": "Dinner table", "m": "2 hours", "p": "Free"}, {"t": "Patio table", "m": "2 hours", "p": "Free"}, {"t": "Private dinner", "m": "3 hours", "p": "$75 pp"}],
       hours: 'Tue to Sun, 11:30 to 9:30',
     },
     salon: {
@@ -98,7 +166,8 @@
       ],
       about: 'Fern & Foil is owner-run. We book longer appointments than most salons so nobody is rushed, and we only stock products we use ourselves.',
       reviews: ['First colourist who asked how I actually style my hair at home.', 'Calm room, good coffee, great cut.'],
-      products: ['Repair shampoo', 'Leave-in cream', 'Boar bristle brush', 'Gift card'],
+      products: [{"t": "Repair shampoo", "p": 34}, {"t": "Overnight mask", "p": 42}, {"t": "Boar bristle brush", "p": 38}, {"t": "Shine oil", "p": 29}], pics: true,
+      big: ["Good hair,", "for weeks."], book: [{"t": "Cut and style", "m": "60 min", "p": "$65"}, {"t": "Full colour", "m": "2 hours", "p": "$120"}, {"t": "Balayage", "m": "3 hours", "p": "$190"}],
       hours: 'Tue to Sat, 9:00 to 6:00',
     },
     retail: {
@@ -114,7 +183,8 @@
       ],
       about: 'Tamarack started as a market stall. We still meet every maker we stock, and we only bring in pieces we would keep in our own kitchens.',
       reviews: ['Ordered Tuesday, wrapped and on my doorstep Thursday.', 'The mugs are even better in person.'],
-      products: ['Speckled mug', 'Linen tea towel', 'Cedar candle', 'Stoneware planter'],
+      products: [{"t": "Speckled mug", "p": 28}, {"t": "Linen tea towel", "p": 18}, {"t": "Cedar candle", "p": 32}, {"t": "Stoneware planter", "p": 45}], pics: true,
+      big: ["Useful things,", "well made."], book: [{"t": "Pottery night", "m": "2 hours", "p": "$48"}, {"t": "Gift consult", "m": "30 min", "p": "Free"}, {"t": "Private shopping", "m": "60 min", "p": "Free"}],
       hours: 'Mon to Sat, 10:00 to 6:00',
     },
     professional: {
@@ -130,7 +200,8 @@
       ],
       about: 'We work with trades, clinics and shops that have outgrown a shoebox of receipts. You get a fixed monthly fee and a reply within one business day.',
       reviews: ['They found deductions my last accountant missed for three years.', 'I finally understand my own numbers.'],
-      products: ['Tax checklist', 'Starter package', 'Payroll setup', 'Strategy session'],
+      products: [{"t": "Tax checklist", "p": 0}, {"t": "Starter package", "p": 350}, {"t": "Payroll setup", "p": 180}, {"t": "Strategy session", "p": 180}], pics: false,
+      big: ["Clear books.", "Calm April."], book: [{"t": "Intro call", "m": "20 min", "p": "Free"}, {"t": "Tax planning", "m": "60 min", "p": "$180"}, {"t": "Payroll setup", "m": "45 min", "p": "$180"}],
       hours: 'Mon to Fri, 8:30 to 5:00',
     },
     fitness: {
@@ -146,7 +217,8 @@
       ],
       about: 'Northlight is a coach-owned studio. We keep classes small so every lift is watched, and we track your numbers so you can see the progress.',
       reviews: ['I deadlifted my body weight after ten weeks. I am 58.', 'No mirrors, no ego, great coaching.'],
-      products: ['10-class pass', 'Studio tee', 'Lifting straps', 'Gift membership'],
+      products: [{"t": "Studio tee", "p": 35}, {"t": "Lifting straps", "p": 22}, {"t": "Steel bottle", "p": 30}, {"t": "16 kg kettlebell", "p": 89}], pics: true,
+      big: ["Lift heavy.", "Live longer."], book: [{"t": "Strength", "m": "60 min", "p": "Free trial"}, {"t": "Kettlebells", "m": "45 min", "p": "$20"}, {"t": "Mobility", "m": "60 min", "p": "$20"}],
       hours: 'Mon to Sat, 6:00 to 8:00',
     },
     realestate: {
@@ -162,7 +234,8 @@
       ],
       about: 'Calder Row is an independent brokerage. Our agents live in the neighbourhoods they list, and each one takes on a limited number of clients at a time.',
       reviews: ['Sold in nine days after another agent had it listed for three months.', 'They talked us out of the wrong house. Grateful.'],
-      products: ['Seller guide', 'Buyer guide', 'Market report', 'Home valuation'],
+      products: [{"t": "Seller guide", "p": 0}, {"t": "Buyer guide", "p": 0}, {"t": "Market report", "p": 0}, {"t": "Home valuation", "p": 0}], pics: false,
+      big: ["Find the", "right street."], book: [{"t": "Home valuation", "m": "45 min", "p": "Free"}, {"t": "Private showing", "m": "30 min", "p": "Free"}, {"t": "Buyer call", "m": "20 min", "p": "Free"}],
       hours: 'Every day, 9:00 to 7:00',
     },
     auto: {
@@ -178,10 +251,13 @@
       ],
       about: 'Ironwood is a family shop with four bays. We photograph worn parts, explain what can wait, and never start work without your approval.',
       reviews: ['They told me the repair could wait six months. Nobody does that.', 'Text updates with pictures. Brilliant.'],
-      products: ['Winter tire package', 'Wiper blades', 'Detailing', 'Gift card'],
+      products: [{"t": "Winter tire", "p": 189}, {"t": "Wiper blades, pair", "p": 42}, {"t": "Detailing kit", "p": 36}, {"t": "Floor mats, set of 4", "p": 119}], pics: true,
+      big: ["Fixed right,", "first time."], book: [{"t": "Oil and filter", "m": "45 min", "p": "$89"}, {"t": "Tire changeover", "m": "60 min", "p": "$60"}, {"t": "Diagnostics", "m": "90 min", "p": "$120"}],
       hours: 'Mon to Fri, 8:00 to 5:30',
     },
   };
+
+  ZV.industries = Object.fromEntries(['retail', 'fashion', 'coffee', 'restaurant', 'salon', 'clinic', 'fitness', 'auto', 'trades', 'professional', 'realestate'].map((k) => [k, ZV.industries[k]]));
 
   ZV.sections = [
     { id: 'services', name: 'Services', on: true },
@@ -208,7 +284,7 @@
     return {
       theme: t.id, layout: t.layout, palette: t.palette, accent: null, font: t.font, radius: t.radius, dark: t.dark,
       industry: t.industry, name: '', domain: '',
-      sections: Object.fromEntries(ZV.sections.map((s) => [s.id, s.on])),
+      sections: Object.fromEntries(ZV.sections.map((s) => [s.id, s.on || (t.on || []).includes(s.id)])),
       extras: Object.fromEntries(ZV.extras.map((s) => [s.id, s.on])),
       mailboxes: 5, page: 'home', device: 'desktop', view: 'site',
     };
@@ -216,9 +292,21 @@
 
   ZV.applyTheme = function (state, id) {
     const t = ZV.themes.find((x) => x.id === id) || ZV.themes[0];
+    ['store', 'booking'].forEach((k) => { if (state.sections) state.sections[k] = (t.on || []).includes(k); });
     Object.assign(state, { theme: t.id, layout: t.layout, palette: t.palette, accent: null, font: t.font, radius: t.radius, dark: t.dark });
     return state;
   };
+
+  /* What the site is mainly for, and a design that suits each trade */
+  ZV.goals = { sell: 'Sell products', book: 'Take bookings', call: 'Get calls and leads' };
+  const MATCH = {
+    sell: { fashion: 'atelier', coffee: 'kettle', auto: 'depot', '*': 'parade' },
+    book: { clinic: 'stillwater', salon: 'chairside', fitness: 'tempo', restaurant: 'supper', '*': 'stillwater' },
+    call: { trades: 'ember', professional: 'atlas', realestate: 'keystone', auto: 'torque', restaurant: 'marquee', salon: 'linen', clinic: 'harbor', fitness: 'pixel', '*': 'granite' },
+  };
+  const NATURAL = { retail: 'sell', fashion: 'sell', coffee: 'sell', auto: 'sell', clinic: 'book', salon: 'book', fitness: 'book', restaurant: 'book' };
+  ZV.matchTheme = (industry, goal) => { const m = MATCH[goal || NATURAL[industry] || 'call']; return m[industry] || m['*']; };
+  ZV.goalOf = (s) => { const k = (ZV.layouts[s.layout] || {}).kind; return k === 'store' ? 'sell' : k === 'booking' ? 'book' : s.sections.store ? 'sell' : s.sections.booking ? 'book' : 'call'; };
 
   /* Compact, hash-safe encoding of a design so it can travel between pages */
   ZV.encode = function (s) {
@@ -234,7 +322,7 @@
     const s = ZV.defaultState();
     const q = new URLSearchParams((hash || '').replace(/^#/, ''));
     if (!q.toString()) return s;
-    if (q.get('t')) ZV.applyTheme(s, q.get('t'));
+    if (q.get('t')) { ZV.applyTheme(s, q.get('t')); s.industry = ZV.themes.find((x) => x.id === s.theme).industry; }
     if (ZV.layouts[q.get('l')]) s.layout = q.get('l');
     if (ZV.palettes[q.get('p')]) s.palette = q.get('p');
     if (ZV.fonts[q.get('f')]) s.font = q.get('f');

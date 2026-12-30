@@ -5,7 +5,7 @@
     const grid = $('#grid'), empty = $('#empty'), count = $('#count'), filters = $('#filters');
     let filter = 'all', query = '', flip = false;
     const phone = new Set();
-    const cats = [['all', 'All'], ['trades', 'Trades'], ['food', 'Food'], ['beauty', 'Beauty'], ['retail', 'Retail'], ['professional', 'Professional'], ['wellness', 'Wellness'], ['saved', 'Saved']];
+    const cats = [['all', 'All'], ['store', 'Online stores'], ['booking', 'Booking'], ['trades', 'Trades'], ['food', 'Food'], ['beauty', 'Beauty'], ['retail', 'Retail'], ['professional', 'Professional'], ['wellness', 'Wellness'], ['saved', 'Saved']];
     const n = (k) => (k === 'all' ? ZV.themes.length : k === 'saved' ? ZV.saved.size : ZV.themes.filter((t) => t.tags.includes(k)).length);
     filters.innerHTML = cats.map(([k, l]) => `<button class="pill" data-value="${k}" aria-checked="${k === 'all'}">${l} <span class="count" data-n="${k}">${n(k)}</span></button>`).join('');
     const pills = ZV.pills(filters, (v) => { filter = v; draw(true); });
@@ -38,7 +38,7 @@
       const list = ZV.themes.filter((t) => {
         if (filter === 'saved' && !ZV.saved.has(t.id)) return false;
         if (filter !== 'all' && filter !== 'saved' && !t.tags.includes(filter)) return false;
-        if (q) { const hay = (t.name + ' ' + t.blurb + ' ' + t.tags.join(' ') + ' ' + ZV.layouts[t.layout].name + ' ' + ZV.palettes[t.palette].name + ' ' + (t.dark !== flip ? 'dark' : 'light')).toLowerCase(); if (!q.split(/\s+/).every((w) => hay.includes(w))) return false; }
+        if (q) { const hay = (t.name + ' ' + t.blurb + ' ' + t.tags.join(' ') + ' ' + (t.on || []).join(' ') + ' ' + ZV.industries[t.industry].label + ' ' + ZV.layouts[t.layout].name + ' ' + ZV.palettes[t.palette].name + ' ' + (t.dark !== flip ? 'dark' : 'light')).toLowerCase(); if (!q.split(/\s+/).every((w) => hay.includes(w))) return false; }
         return true;
       });
       grid.innerHTML = list.map(cardHTML).join('');
@@ -46,7 +46,7 @@
       if (!list.length) {
         const saved = filter === 'saved' && !q;
         $('#empty-h').textContent = saved ? 'Nothing saved yet.' : 'No themes match that.';
-        $('#empty-p').textContent = saved ? 'Tap the heart on any theme and it will show up here.' : 'Try a different word, or clear the filter to see all twelve.';
+        $('#empty-p').textContent = saved ? 'Tap the heart on any theme and it will show up here.' : 'Try a different word, or clear the filter to see them all.';
       }
       count.textContent = list.length + (list.length === 1 ? ' theme shown' : ' themes shown');
       ZV.fitCards(grid);

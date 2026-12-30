@@ -1,6 +1,13 @@
 (function () {
   const ZV = window.ZV, $ = ZV.$, $$ = ZV.$$;
   const LAYOUT_SVG = {
+    store: '<rect x="2" y="2" width="56" height="24" rx="2" opacity=".3"/><rect x="6" y="12" width="22" height="5" rx="1"/><rect x="6" y="19" width="9" height="3" rx="1.5"/><rect x="38" y="16" width="17" height="7" rx="1.5"/><rect x="2" y="29" width="12" height="9" rx="1" opacity=".6"/><rect x="17" y="29" width="12" height="9" rx="1" opacity=".6"/><rect x="31" y="29" width="12" height="9" rx="1" opacity=".6"/><rect x="46" y="29" width="12" height="9" rx="1" opacity=".6"/>',
+    lookbook: '<rect x="3" y="4" width="40" height="7" rx="1"/><rect x="3" y="13" width="30" height="7" rx="1"/><rect x="3" y="18" width="32" height="18" opacity=".3"/><rect x="39" y="12" width="18" height="25" opacity=".55"/>',
+    product: '<rect x="2" y="2" width="27" height="36" rx="2" opacity=".55"/><rect x="31" y="2" width="27" height="36" rx="2" opacity=".2"/><rect x="34" y="9" width="20" height="6" rx="1"/><rect x="34" y="18" width="14" height="2" rx="1" opacity=".5"/><rect x="34" y="24" width="21" height="3" rx="1" opacity=".5"/><rect x="34" y="30" width="21" height="5" rx="2.5"/>',
+    booker: '<rect x="3" y="5" width="25" height="5" rx="1"/><rect x="3" y="14" width="28" height="22" rx="2" opacity=".35"/><rect x="35" y="4" width="22" height="32" rx="3" opacity=".22"/><g><rect x="38" y="8" width="4" height="4"/><rect x="44" y="8" width="4" height="4" opacity=".5"/><rect x="50" y="8" width="4" height="4" opacity=".5"/><rect x="38" y="14" width="4" height="4" opacity=".5"/><rect x="44" y="14" width="4" height="4" opacity=".5"/><rect x="50" y="14" width="4" height="4"/></g><rect x="38" y="29" width="16" height="4" rx="2"/>',
+    classes: '<rect x="3" y="4" width="28" height="9" rx="1"/><rect x="36" y="3" width="21" height="11" opacity=".35"/><rect x="3" y="18" width="54" height="4" opacity=".35"/><rect x="3" y="18" width="10" height="4"/><rect x="3" y="25" width="30" height="2"/><rect x="47" y="24" width="10" height="4" rx="1"/><rect x="3" y="32" width="24" height="2"/><rect x="47" y="31" width="10" height="4" rx="1"/>',
+    table: '<rect x="2" y="2" width="56" height="36" rx="2" opacity=".35"/><rect x="14" y="11" width="32" height="5" rx="1"/><rect x="8" y="26" width="44" height="7" rx="1"/>',
+
     split: '<rect x="4" y="12" width="20" height="4" rx="1"/><rect x="4" y="19" width="14" height="2" rx="1" opacity=".5"/><rect x="4" y="25" width="9" height="4" rx="2"/><rect x="31" y="7" width="25" height="26" rx="2" opacity=".35"/>',
     cover: '<rect x="2" y="2" width="56" height="36" rx="2" opacity=".35"/><rect x="6" y="20" width="26" height="4" rx="1"/><rect x="6" y="27" width="16" height="2" rx="1" opacity=".6"/><rect x="6" y="31" width="9" height="3" rx="1.5"/>',
     editorial: '<rect x="14" y="5" width="32" height="4" rx="1"/><rect x="20" y="11" width="20" height="2" rx="1" opacity=".5"/><rect x="25" y="15" width="10" height="3" rx="1.5"/><rect x="4" y="22" width="52" height="15" rx="2" opacity=".35"/>',
@@ -17,6 +24,8 @@
     const area = $('#area'), device = $('#device'), frame = $('#frame'), device2 = $('#device2'), frame2 = $('#frame2');
     const urlEl = $('#url'), designName = $('#design-name');
     let inboxCtl = null;
+    let pickedInd = /[#&]i=/.test(location.hash), pickedLook = /[#&]t=/.test(location.hash);
+    const kindOf = (l) => (ZV.layouts[l] || {}).kind;
 
     /* ---------- drawing ---------- */
     function fitFrame(box, inner, dw, w, h) {
@@ -99,9 +108,12 @@
     const mark = (box, v) => $$('[role="radio"]', box).forEach((b) => { const on = b.dataset.value === v; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
 
     const oInd = $('#o-industry'), oTheme = $('#o-theme'), oLayout = $('#o-layout'), oPal = $('#o-palette'), oFont = $('#o-font');
-    radios(oInd, Object.entries(ZV.industries).map(([k, v]) => `<button type="button" class="opt" role="radio" data-value="${k}">${v.label}</button>`).join(''), (v) => { s.industry = v; sync(); render({ handoff: true }); });
-    radios(oTheme, ZV.themes.map((t) => { const p = ZV.palettes[t.palette]; return `<button type="button" class="opt" role="radio" data-value="${t.id}"><span class="dot" style="--sw:${t.dark ? p.da : p.a}"></span>${t.name}</button>`; }).join(''), (v) => { ZV.applyTheme(s, v); sync(); render({ handoff: true }); });
-    radios(oLayout, Object.entries(ZV.layouts).map(([k, v]) => `<button type="button" class="opt opt-layout" role="radio" data-value="${k}" title="${v.note}"><svg viewBox="0 0 60 40" fill="currentColor" aria-hidden="true">${LAYOUT_SVG[k]}</svg><span>${v.name}</span></button>`).join(''), (v) => { s.layout = v; sync(); render({ handoff: true }); });
+    let pickedGoal = null;
+    radios(oInd, Object.entries(ZV.industries).map(([k, v]) => `<button type="button" class="opt" role="radio" data-value="${k}">${v.label}</button>`).join(''), (v) => { s.industry = v; pickedInd = true; if (!pickedLook) ZV.applyTheme(s, ZV.matchTheme(v, pickedGoal)); sync(); render({ handoff: true }); });
+    const oGoal = $('#o-goal');
+    radios(oGoal, Object.entries(ZV.goals).map(([k, l]) => `<button type="button" class="opt" role="radio" data-value="${k}">${l}</button>`).join(''), (v) => { pickedGoal = v; const id = ZV.matchTheme(s.industry, v); ZV.applyTheme(s, id); if (!pickedInd) s.industry = ZV.themes.find((t) => t.id === id).industry; sync(); render({ handoff: true }); });
+    radios(oTheme, ZV.themes.map((t) => { const p = ZV.palettes[t.palette]; return `<button type="button" class="opt" role="radio" data-value="${t.id}"><span class="dot" style="--sw:${t.dark ? p.da : p.a}"></span>${t.name}</button>`; }).join(''), (v) => { ZV.applyTheme(s, v); pickedLook = true; if (!pickedInd) s.industry = ZV.themes.find((t) => t.id === v).industry; sync(); render({ handoff: true }); });
+    radios(oLayout, Object.entries(ZV.layouts).map(([k, v]) => `<button type="button" class="opt opt-layout" role="radio" data-value="${k}" title="${v.note}"><svg viewBox="0 0 60 40" fill="currentColor" aria-hidden="true">${LAYOUT_SVG[k]}</svg><span>${v.name}</span></button>`).join(''), (v) => { s.layout = v; pickedLook = true; if (kindOf(v)) s.sections[kindOf(v)] = true; sync(); render({ handoff: true }); });
     radios(oPal, Object.entries(ZV.palettes).map(([k, p]) => `<button type="button" class="swatch two" role="radio" data-value="${k}" aria-label="${p.name}" title="${p.name}"></button>`).join(''), (v) => { s.palette = v; s.accent = null; sync(); render({ keepScroll: true }); });
     radios(oFont, Object.entries(ZV.fonts).map(([k, f]) => `<button type="button" class="opt opt-font" role="radio" data-value="${k}"><b style="font-family:${f.d.replace(/"/g, "'")};font-weight:${f.w}">Aa</b><span>${f.name}</span></button>`).join(''), (v) => { s.font = v; sync(); render({ keepScroll: true }); });
     const radius = ZV.pills($('#o-radius'), (v) => { s.radius = v; render({ keepScroll: true }); });
@@ -146,7 +158,7 @@
       if (document.activeElement !== fName) fName.value = s.name || '';
       if (document.activeElement !== fDomain) fDomain.value = s.domain || '';
       fName.placeholder = 'e.g. ' + r.ind.name; fDomain.placeholder = r.ind.domain;
-      mark(oInd, s.industry); mark(oTheme, s.theme); mark(oLayout, s.layout); mark(oFont, s.font);
+      mark(oInd, s.industry); mark(oGoal, ZV.goalOf(s)); mark(oTheme, s.theme); mark(oLayout, s.layout); mark(oFont, s.font);
       mark(oPal, s.accent ? '' : s.palette);
       $$('.swatch', oPal).forEach((b) => { const p = ZV.palettes[b.dataset.value]; b.style.setProperty('--sw', s.dark ? p.da : p.a); b.style.setProperty('--sw2', s.dark ? p.dbg : p.bg); });
       $('#pal-name').textContent = s.accent ? 'Your own colour' : ZV.palettes[s.palette].name;
@@ -166,19 +178,22 @@
       let t; do { t = rand(ZV.themes); } while (t.id === s.theme);
       ZV.applyTheme(s, t.id);
       s.layout = rand(Object.keys(ZV.layouts)); s.palette = rand(Object.keys(ZV.palettes)); s.dark = Math.random() < 0.35;
-      if (!s.name) s.industry = rand(Object.keys(ZV.industries));
+      if (kindOf(s.layout)) s.sections[kindOf(s.layout)] = true;
+      pickedLook = true;
+      if (!s.name && !pickedInd) s.industry = rand(Object.keys(ZV.industries));
       if (s.view !== 'site') { s.view = 'site'; views.set('site', true); syncDevices(); }
       sync(); render({ handoff: true });
     });
     const send = $('#send'), sendCtl = ZV.progressButton(send);
     send.addEventListener('click', () => {
-      sendCtl.run({ duration: 1100, doneLabel: 'Design saved' }).then((ok) => { if (ok) window.location.href = 'start.html#' + ZV.encode(s); });
+      sendCtl.run({ duration: 600, doneLabel: 'Design attached' }).then((ok) => { if (ok) window.location.href = 'quote.html#' + ZV.encode(s); });
     });
     window.addEventListener('pageshow', () => sendCtl.reset());
     const reset = $('#reset');
     reset.addEventListener('hold:confirm', () => {
       const keep = { device: s.device };
       s = Object.assign(ZV.defaultState(), keep, { team: [] });
+      pickedInd = pickedLook = false;
       fName.value = ''; fDomain.value = ''; fTeam.value = '';
       views.set('site', true); syncDevices(); sync(); render({ handoff: true });
       ZV.toast('Back to the starting design');

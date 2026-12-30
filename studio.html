@@ -19,12 +19,12 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@700&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&display=swap">
 <link rel="stylesheet" href="base.css?v=0ac34ec3">
-<link rel="stylesheet" href="style.css?v=14d2f27a">
-<link rel="stylesheet" href="preview.css?v=21791721">
-<script src="js/data.js?v=b6725f3b" defer></script>
-<script src="js/preview.js?v=b32ac01b" defer></script>
-<script src="js/ui.js?v=9cfba714" defer></script>
-<script src="js/studio.js?v=4b3f1e83" defer></script>
+<link rel="stylesheet" href="style.css?v=9cc97ee7">
+<link rel="stylesheet" href="preview.css?v=faec024f">
+<script src="js/data.js?v=14a1a54f" defer></script>
+<script src="js/preview.js?v=40e4717c" defer></script>
+<script src="js/ui.js?v=50728819" defer></script>
+<script src="js/studio.js?v=c52810db" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,18 +37,18 @@
         <div class="search-box"><button type="button" class="search-btn" aria-label="Search the site" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><input class="search-input" type="search" placeholder="Search themes, features, email" aria-label="Search the site" autocomplete="off"></div>
         <div class="search-results" hidden></div>
       </div>
-      <a class="btn btn-ink btn-sm cta" data-magnetic href="start.html"><span class="btn-label">Start a project</span></a>
+      <a class="btn btn-lime btn-sm cta" data-magnetic href="quote.html"><span class="btn-label">Get a quote</span></a>
       <button type="button" class="btn-icon burger" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
 </header>
-<div id="nav-menu" class="menu menu-nav" hidden><a role="menuitem" href="index.html">Home</a><a role="menuitem" href="themes.html">Themes</a><a role="menuitem" href="studio.html" aria-current="page">Studio</a><a role="menuitem" href="features.html">Features</a><a role="menuitem" href="email.html">Email and domain</a><a role="menuitem" class="menu-cta" href="start.html">Start a project</a></div>
+<div id="nav-menu" class="menu menu-nav" hidden><a role="menuitem" href="index.html">Home</a><a role="menuitem" href="themes.html">Themes</a><a role="menuitem" href="studio.html" aria-current="page">Studio</a><a role="menuitem" href="features.html">Features</a><a role="menuitem" href="email.html">Email and domain</a><a role="menuitem" class="menu-cta" href="quote.html">Get a quote</a></div>
 <main id="main">
 <div class="wrap studio">
   <div class="studio-head">
     <div>
       <h1>Studio</h1>
-      <p class="muted small">Change anything in the panel. The preview redraws as you go.</p>
+      <p class="muted small">Add something to the cart, book a time, change the colours. The preview works like a real site.</p>
     </div>
     <div class="row">
       <button type="button" class="btn btn-line btn-sm" id="surprise">Surprise me</button>
@@ -80,7 +80,7 @@
       </div>
     </div>
     <div class="stage-foot">
-      <p class="sample-note">Sample names, photos, reviews and prices. Buttons and menus inside the preview work, so click around.</p>
+      <p class="sample-note">Sample names, photos, reviews and prices. The cart, the calendars and the menus all work, so click around.</p>
       <p class="sample-note" id="design-name"></p>
     </div>
   </div>
@@ -95,6 +95,7 @@
 
     <div class="panel-body" data-tab="basics">
       <div class="field"><label for="f-name">Business name</label><input class="input" id="f-name" type="text" maxlength="40" placeholder="e.g. Northside Plumbing" autocomplete="off"></div>
+      <div class="group"><div class="label">What should the site do most?</div><div class="opt-grid goal-grid" id="o-goal" role="radiogroup" aria-label="Main job of the site"></div></div>
       <div class="group"><div class="label">What kind of business?</div><div class="opt-grid" id="o-industry" role="radiogroup" aria-label="Kind of business"></div></div>
       <div class="field"><label for="f-domain">Domain you would like</label><input class="input" id="f-domain" type="text" maxlength="50" placeholder="yourbusiness.ca" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hint">Leave it blank and we will make one from your name. Availability is checked when we quote.</span></div>
       <div class="group"><div class="label">Start from a theme</div><div class="opt-grid" id="o-theme" role="radiogroup" aria-label="Theme"></div></div>
@@ -130,7 +131,7 @@
     </div>
 
     <div class="panel-foot">
-      <button type="button" class="btn btn-lime" id="send">Send me this design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" class="btn btn-lime" id="send">Get a quote for this design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <button type="button" class="btn btn-line btn-sm hold" id="reset" data-hold="1000" data-holding="Keep holding" data-done="Reset"><span class="hold-fill" aria-hidden="true"></span><svg class="hold-ring" viewBox="0 0 18 18" aria-hidden="true"><circle class="trk" cx="9" cy="9" r="7"/><circle class="prg" cx="9" cy="9" r="7"/></svg><span class="hold-label">Hold to start over</span></button>
     </div>
   </div>
@@ -154,7 +155,7 @@
         <p><a class="link" href="mailto:support@zorvaris.ca">support@zorvaris.ca</a></p>
       </div>
       <nav aria-label="Explore"><h2>Explore</h2><ul role="list"><li><a href="themes.html">Themes</a></li><li><a href="studio.html">Studio</a></li><li><a href="features.html">Features</a></li><li><a href="email.html">Email and domain</a></li></ul></nav>
-      <nav aria-label="Get started"><h2>Get started</h2><ul role="list"><li><a href="start.html">Start a project</a></li><li><a href="features.html#picker">Which site do I need?</a></li><li><a href="features.html#faq">Questions</a></li><li><a href="email.html#builder">Plan your mailboxes</a></li></ul></nav>
+      <nav aria-label="Get started"><h2>Get started</h2><ul role="list"><li><a href="quote.html">Get a quote</a></li><li><a href="features.html#picker">Which site do I need?</a></li><li><a href="features.html#faq">Questions</a></li><li><a href="email.html#builder">Plan your mailboxes</a></li></ul></nav>
     </div>
     <div class="footer-legal">
       <p>&copy; 2026 Zorvaris. All rights reserved.</p>
