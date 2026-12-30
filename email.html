@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email and domain | Zorvaris</title>
+<meta name="description" content="Business email at your own domain with Microsoft 365, set up for you, from one mailbox to 300.">
+<meta name="theme-color" content="#f3f4f0">
+<meta property="og:title" content="Email and domain | Zorvaris">
+<meta property="og:description" content="Business email at your own domain with Microsoft 365, set up for you, from one mailbox to 300.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="base.css?v=0ac34ec3">
+<link rel="stylesheet" href="style.css?v=14d2f27a">
+<link rel="stylesheet" href="preview.css?v=21791721">
+<script src="js/data.js?v=b6725f3b" defer></script>
+<script src="js/preview.js?v=b32ac01b" defer></script>
+<script src="js/ui.js?v=9cfba714" defer></script>
+<script src="js/email.js?v=297a58cc" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="wordmark" href="index.html" aria-label="Zorvaris home">Zorvaris<i></i></a>
+    <nav class="nav" aria-label="Main"><span class="nav-glider" aria-hidden="true"></span><ul role="list"><li><a href="themes.html">Themes</a></li><li><a href="studio.html">Studio</a></li><li><a href="features.html">Features</a></li><li><a href="email.html" aria-current="page">Email and domain</a></li></ul></nav>
+    <div class="header-tools">
+      <div class="search" data-site-search role="search">
+        <div class="search-box"><button type="button" class="search-btn" aria-label="Search the site" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><input class="search-input" type="search" placeholder="Search themes, features, email" aria-label="Search the site" autocomplete="off"></div>
+        <div class="search-results" hidden></div>
+      </div>
+      <a class="btn btn-ink btn-sm cta" data-magnetic href="start.html"><span class="btn-label">Start a project</span></a>
+      <button type="button" class="btn-icon burger" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="nav-menu" class="menu menu-nav" hidden><a role="menuitem" href="index.html">Home</a><a role="menuitem" href="themes.html">Themes</a><a role="menuitem" href="studio.html">Studio</a><a role="menuitem" href="features.html">Features</a><a role="menuitem" href="email.html" aria-current="page">Email and domain</a><a role="menuitem" class="menu-cta" href="start.html">Start a project</a></div>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <h1 class="page-title">Email at your own name.</h1>
+    <p class="lede">Every Zorvaris website comes with Microsoft 365, so the address on your invoice matches the name on your sign. Plan it out here.</p>
+  </div>
+</section>
+
+<section class="section-tight" id="builder" style="padding-top:var(--space-4)">
+  <div class="wrap builder">
+    <div class="surface builder-form">
+      <div class="field"><label for="e-domain">Your domain</label><input class="input" id="e-domain" type="text" maxlength="50" value="northsideplumbing.ca" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hint">Use one you own or one you would like. Availability is checked when we quote.</span></div>
+      <div class="field"><label for="e-team">Who needs a mailbox?</label><textarea class="textarea" id="e-team" rows="3">Jordan Lee, Priya Shah, Sam Okafor</textarea><span class="hint">Names separated by commas or new lines.</span></div>
+      <div class="group"><div class="label">Address style</div><div class="pills" id="e-format" aria-label="Address style">
+        <button class="pill" data-value="first" aria-checked="true">jordan@</button>
+        <button class="pill" data-value="firstlast" aria-checked="false">jordan.lee@</button>
+        <button class="pill" data-value="flast" aria-checked="false">jlee@</button>
+      </div></div>
+      <div class="field">
+        <label for="e-boxes">Total mailboxes</label>
+        <div class="meter"><output id="e-out" for="e-boxes">5</output><span class="muted">of up to 300</span></div>
+        <input class="range" id="e-boxes" type="range" min="1" max="300" value="5">
+      </div>
+      <label class="tgl-row" style="border:0;padding:0"><span class="t">Shared addresses<small>info@ and sales@ for the whole team</small></span><button type="button" class="tgl" role="switch" aria-checked="true" id="e-shared" aria-label="Shared addresses"><span class="tgl-knob"></span></button></label>
+      <a class="btn btn-lime" data-magnetic href="start.html" id="e-go"><span class="btn-label">Get a quote for this setup <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="builder-out">
+      <div class="pills" id="e-view" aria-label="What to show">
+        <button class="pill" data-value="list" aria-checked="true">Addresses</button>
+        <button class="pill" data-value="inbox" aria-checked="false">Inbox</button>
+        <button class="pill" data-value="sig" aria-checked="false">Signature</button>
+      </div>
+      <div id="e-stage">
+        <ul class="addr-list" id="e-list" role="list"></ul>
+        <div class="browser" id="e-frame" hidden><div class="pvf" id="e-pvf" data-w="1100"><div class="pvf-in" id="e-in"></div></div></div>
+      </div>
+      <p class="sample-note" id="e-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head split">
+      <h2>What Microsoft 365 gives your team.</h2>
+      <p class="lede">The same tools larger companies run on, set up at your domain and ready on the day your site launches.</p>
+    </div>
+    <ul class="incl" role="list">
+      <li><h3>Business email in Outlook</h3><p>Mail, calendar and contacts at your own domain, on the web, on your phone and on your computer.</p></li>
+      <li><h3>Up to 300 users</h3><p>Microsoft 365 business plans support up to 300 users, so the same setup works for one person or a full office.</p></li>
+      <li><h3>1 TB of OneDrive storage each</h3><p>Files saved to OneDrive are available from any device and can be shared with a link.</p></li>
+      <li><h3>Microsoft Teams</h3><p>Chat, calls and video meetings for the whole team.</p></li>
+      <li><h3>Word, Excel and PowerPoint</h3><p>The Office apps are part of Microsoft 365. Whether you get the web, mobile or desktop versions depends on the plan you choose.</p></li>
+      <li><h3>Set up by Zorvaris</h3><p>We create the mailboxes, point your domain at them and send each person their sign-in, with a short guide for phones.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-tight on-ink">
+  <div class="wrap cta-band">
+    <div class="stack"><h2 class="h-sm">Already have email somewhere else?</h2><p class="lede">Tell us where it lives when you send the brief, and the move is included in your quote.</p></div>
+    <a class="btn btn-line" href="start.html">Start a project</a>
+  </div>
+</section>
+
+</main>
+<footer class="footer on-ink">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack">
+        <a class="wordmark" href="index.html" aria-label="Zorvaris home">Zorvaris<i></i></a>
+        <p class="small" style="color:#c9cec9;max-width:38ch">Websites, domains and Microsoft 365 email for small businesses. Based in Greater Sudbury, Ontario.</p>
+        <p><a class="link" href="mailto:support@zorvaris.ca">support@zorvaris.ca</a></p>
+      </div>
+      <nav aria-label="Explore"><h2>Explore</h2><ul role="list"><li><a href="themes.html">Themes</a></li><li><a href="studio.html">Studio</a></li><li><a href="features.html">Features</a></li><li><a href="email.html">Email and domain</a></li></ul></nav>
+      <nav aria-label="Get started"><h2>Get started</h2><ul role="list"><li><a href="start.html">Start a project</a></li><li><a href="features.html#picker">Which site do I need?</a></li><li><a href="features.html#faq">Questions</a></li><li><a href="email.html#builder">Plan your mailboxes</a></li></ul></nav>
+    </div>
+    <div class="footer-legal">
+      <p>&copy; 2026 Zorvaris. All rights reserved.</p>
+      <p>Microsoft, Microsoft 365, Outlook, Teams, OneDrive, Word, Excel and PowerPoint are trademarks of the Microsoft group of companies. Zorvaris is an independent business and is not affiliated with, sponsored by or endorsed by Microsoft.</p>
+      <p>Websites shown in previews use sample business names, photos, reviews and prices for illustration only.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

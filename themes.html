@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes | Zorvaris</title>
+<meta name="description" content="Twelve website themes with live previews. Save your favourites and open any of them in the Studio.">
+<meta name="theme-color" content="#f3f4f0">
+<meta property="og:title" content="Themes | Zorvaris">
+<meta property="og:description" content="Twelve website themes with live previews. Save your favourites and open any of them in the Studio.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&display=swap">
+<link rel="stylesheet" href="base.css?v=0ac34ec3">
+<link rel="stylesheet" href="style.css?v=14d2f27a">
+<link rel="stylesheet" href="preview.css?v=21791721">
+<script src="js/data.js?v=b6725f3b" defer></script>
+<script src="js/preview.js?v=b32ac01b" defer></script>
+<script src="js/ui.js?v=9cfba714" defer></script>
+<script src="js/cards.js?v=80fe7a64" defer></script>
+<script src="js/themes.js?v=9fbe1042" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="wordmark" href="index.html" aria-label="Zorvaris home">Zorvaris<i></i></a>
+    <nav class="nav" aria-label="Main"><span class="nav-glider" aria-hidden="true"></span><ul role="list"><li><a href="themes.html" aria-current="page">Themes</a></li><li><a href="studio.html">Studio</a></li><li><a href="features.html">Features</a></li><li><a href="email.html">Email and domain</a></li></ul></nav>
+    <div class="header-tools">
+      <div class="search" data-site-search role="search">
+        <div class="search-box"><button type="button" class="search-btn" aria-label="Search the site" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><input class="search-input" type="search" placeholder="Search themes, features, email" aria-label="Search the site" autocomplete="off"></div>
+        <div class="search-results" hidden></div>
+      </div>
+      <a class="btn btn-ink btn-sm cta" data-magnetic href="start.html"><span class="btn-label">Start a project</span></a>
+      <button type="button" class="btn-icon burger" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="nav-menu" class="menu menu-nav" hidden><a role="menuitem" href="index.html">Home</a><a role="menuitem" href="themes.html" aria-current="page">Themes</a><a role="menuitem" href="studio.html">Studio</a><a role="menuitem" href="features.html">Features</a><a role="menuitem" href="email.html">Email and domain</a><a role="menuitem" class="menu-cta" href="start.html">Start a project</a></div>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <h1 class="page-title">Themes</h1>
+    <p class="lede">Twelve starting points, each drawn live with sample content. Save the ones you like, then open any of them in the Studio to make it yours.</p>
+  </div>
+</section>
+<div class="wrap">
+  <div class="toolbar">
+    <div class="pills-scroll grow"><div class="pills" id="filters" aria-label="Filter themes"></div></div>
+    <label class="inline-tgl"><span>Swap light and dark</span><button type="button" class="tgl" role="switch" aria-checked="false" id="flip" aria-label="Swap light and dark"><span class="tgl-knob"></span></button></label>
+    <div class="search search-inline" id="theme-search" role="search">
+      <div class="search-box"><button type="button" class="search-btn" aria-label="Filter themes by name" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><input class="search-input" type="search" placeholder="Filter by name or style" aria-label="Filter themes by name or style" autocomplete="off"></div>
+    </div>
+  </div>
+  <p class="sr-only" id="count" aria-live="polite"></p>
+  <div class="theme-grid" id="grid"></div>
+  <div class="empty-state" id="empty" hidden>
+    <h2 class="h-sm" id="empty-h">Nothing saved yet.</h2>
+    <p class="muted" id="empty-p">Tap the heart on any theme and it will show up here.</p>
+    <button type="button" class="btn btn-line btn-sm" id="empty-reset">Show all themes</button>
+  </div>
+</div>
+<section class="section-tight" style="border-top:1.5px solid var(--ink)">
+  <div class="wrap cta-band">
+    <div class="stack">
+      <h2 class="h-sm">Don't see your kind of business?</h2>
+      <p class="lede">Every theme works for any trade. The sample content is only there to show the layout. Tell us what you do and we will fit it.</p>
+    </div>
+    <a class="btn btn-lime" data-magnetic href="start.html"><span class="btn-label">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+</section>
+
+</main>
+<footer class="footer on-ink">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack">
+        <a class="wordmark" href="index.html" aria-label="Zorvaris home">Zorvaris<i></i></a>
+        <p class="small" style="color:#c9cec9;max-width:38ch">Websites, domains and Microsoft 365 email for small businesses. Based in Greater Sudbury, Ontario.</p>
+        <p><a class="link" href="mailto:support@zorvaris.ca">support@zorvaris.ca</a></p>
+      </div>
+      <nav aria-label="Explore"><h2>Explore</h2><ul role="list"><li><a href="themes.html">Themes</a></li><li><a href="studio.html">Studio</a></li><li><a href="features.html">Features</a></li><li><a href="email.html">Email and domain</a></li></ul></nav>
+      <nav aria-label="Get started"><h2>Get started</h2><ul role="list"><li><a href="start.html">Start a project</a></li><li><a href="features.html#picker">Which site do I need?</a></li><li><a href="features.html#faq">Questions</a></li><li><a href="email.html#builder">Plan your mailboxes</a></li></ul></nav>
+    </div>
+    <div class="footer-legal">
+      <p>&copy; 2026 Zorvaris. All rights reserved.</p>
+      <p>Microsoft, Microsoft 365, Outlook, Teams, OneDrive, Word, Excel and PowerPoint are trademarks of the Microsoft group of companies. Zorvaris is an independent business and is not affiliated with, sponsored by or endorsed by Microsoft.</p>
+      <p>Websites shown in previews use sample business names, photos, reviews and prices for illustration only.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

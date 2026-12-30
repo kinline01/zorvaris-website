@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a project | Zorvaris</title>
+<meta name="description" content="Tell Zorvaris about your business in four short steps and get a written quote.">
+<meta name="theme-color" content="#f3f4f0">
+<meta property="og:title" content="Start a project | Zorvaris">
+<meta property="og:description" content="Tell Zorvaris about your business in four short steps and get a written quote.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&display=swap">
+<link rel="stylesheet" href="base.css?v=0ac34ec3">
+<link rel="stylesheet" href="style.css?v=14d2f27a">
+<link rel="stylesheet" href="preview.css?v=21791721">
+<script src="js/data.js?v=b6725f3b" defer></script>
+<script src="js/preview.js?v=b32ac01b" defer></script>
+<script src="js/ui.js?v=9cfba714" defer></script>
+<script src="js/start.js?v=5ec48b63" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="wordmark" href="index.html" aria-label="Zorvaris home">Zorvaris<i></i></a>
+    <nav class="nav" aria-label="Main"><span class="nav-glider" aria-hidden="true"></span><ul role="list"><li><a href="themes.html">Themes</a></li><li><a href="studio.html">Studio</a></li><li><a href="features.html">Features</a></li><li><a href="email.html">Email and domain</a></li></ul></nav>
+    <div class="header-tools">
+      <div class="search" data-site-search role="search">
+        <div class="search-box"><button type="button" class="search-btn" aria-label="Search the site" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><input class="search-input" type="search" placeholder="Search themes, features, email" aria-label="Search the site" autocomplete="off"></div>
+        <div class="search-results" hidden></div>
+      </div>
+      <a class="btn btn-ink btn-sm cta" data-magnetic href="start.html"><span class="btn-label">Start a project</span></a>
+      <button type="button" class="btn-icon burger" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="nav-menu" class="menu menu-nav" hidden><a role="menuitem" href="index.html">Home</a><a role="menuitem" href="themes.html">Themes</a><a role="menuitem" href="studio.html">Studio</a><a role="menuitem" href="features.html">Features</a><a role="menuitem" href="email.html">Email and domain</a><a role="menuitem" class="menu-cta" href="start.html">Start a project</a></div>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <h1 class="page-title">Start a project.</h1>
+    <p class="lede">Four short steps. At the end you have a written brief to send us, and we reply with a quote.</p>
+  </div>
+</section>
+<div class="wrap brief">
+  <div class="surface brief-card">
+    <div class="pills-scroll"><div class="pills" id="b-steps" aria-label="Steps">
+      <button class="pill" data-value="0" aria-checked="true">1. You</button>
+      <button class="pill" data-value="1" aria-checked="false">2. The site</button>
+      <button class="pill" data-value="2" aria-checked="false">3. Email</button>
+      <button class="pill" data-value="3" aria-checked="false">4. Review</button>
+    </div></div>
+    <form id="b-form" novalidate>
+      <div class="brief-step" data-step="0">
+        <h2>About you</h2>
+        <div class="grid-2">
+          <div class="field"><label for="b-person">Your name</label><input class="input" id="b-person" type="text" autocomplete="name" required><span class="error" hidden>Please add your name.</span></div>
+          <div class="field"><label for="b-biz">Business name</label><input class="input" id="b-biz" type="text" autocomplete="organization" required><span class="error" hidden>Please add the business name.</span></div>
+          <div class="field"><label for="b-email">Email</label><input class="input" id="b-email" type="email" autocomplete="email" required><span class="error" hidden>Please add an email address we can reply to.</span></div>
+          <div class="field"><label for="b-phone">Phone <span class="muted" style="font-weight:400">(optional)</span></label><input class="input" id="b-phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="group"><div class="label">What kind of business is it?</div><div class="opt-grid" id="b-industry" role="radiogroup" aria-label="Kind of business"></div></div>
+      </div>
+      <div class="brief-step" data-step="1" hidden>
+        <h2>The site</h2>
+        <div class="group"><div class="label">Roughly what size?</div><div class="opt-grid" id="b-type" role="radiogroup" aria-label="Site size" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div></div>
+        <div class="group"><div class="label">What should be on it? <span>Pick any</span></div><div class="check-grid" id="b-sections"></div></div>
+        <div class="field"><label for="b-notes">Anything else we should know?</label><textarea class="textarea" id="b-notes" rows="4" placeholder="Sites you like, colours to avoid, a deadline you are working toward"></textarea></div>
+      </div>
+      <div class="brief-step" data-step="2" hidden>
+        <h2>Email and domain</h2>
+        <label class="tgl-row"><span class="t">I already own a domain</span><button type="button" class="tgl" role="switch" aria-checked="false" id="b-has-domain" aria-label="I already own a domain"><span class="tgl-knob"></span></button></label>
+        <div class="field"><label for="b-domain" id="b-domain-label">Domain you would like</label><input class="input" id="b-domain" type="text" placeholder="yourbusiness.ca" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="field">
+          <label for="b-boxes">How many mailboxes?</label>
+          <div class="meter"><output id="b-out" for="b-boxes">5</output><span class="muted">of up to 300</span></div>
+          <input class="range" id="b-boxes" type="range" min="1" max="300" value="5">
+        </div>
+        <label class="tgl-row"><span class="t">We already use Microsoft 365<small>We will connect your existing account</small></span><button type="button" class="tgl" role="switch" aria-checked="false" id="b-has-365" aria-label="We already use Microsoft 365"><span class="tgl-knob"></span></button></label>
+        <label class="tgl-row"><span class="t">Move our existing email over<small>From Gmail or another host</small></span><button type="button" class="tgl" role="switch" aria-checked="false" id="b-move" aria-label="Move our existing email over"><span class="tgl-knob"></span></button></label>
+      </div>
+      <div class="brief-step" data-step="3" hidden>
+        <h2>Review and send</h2>
+        <p class="muted">This is the brief we will receive. Go back to change anything.</p>
+        <div class="brief-text" id="b-text" tabindex="0" aria-label="Your brief"></div>
+        <div id="b-sent" hidden class="stack">
+          <p><strong>Your email app should now be open with the brief filled in.</strong> If nothing opened, copy the brief and send it to <a class="link" href="mailto:support@zorvaris.ca">support@zorvaris.ca</a>.</p>
+          <div class="row"><a class="btn btn-ink btn-sm" id="b-mailto" href="mailto:support@zorvaris.ca" target="_blank" rel="noopener noreferrer">Open email again</a><button type="button" class="btn btn-line btn-sm" id="b-copy">Copy the brief</button></div>
+        </div>
+      </div>
+      <div class="brief-nav">
+        <button type="button" class="btn btn-line btn-sm" id="b-back" hidden>Back</button>
+        <span></span>
+        <button type="button" class="btn btn-lime" id="b-next">Continue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="btn btn-ink hold" id="b-send" hidden data-hold="1200" data-holding="Keep holding" data-done="Brief ready"><span class="hold-fill" aria-hidden="true"></span><svg class="hold-ring" viewBox="0 0 18 18" aria-hidden="true"><circle class="trk" cx="9" cy="9" r="7"/><circle class="prg" cx="9" cy="9" r="7"/></svg><span class="hold-label">Hold to send brief</span></button>
+      </div>
+    </form>
+  </div>
+  <aside class="surface summary" aria-label="Your design">
+    <h2 class="h-sm" style="font-size:var(--text-lg);font-family:var(--font-body);font-weight:700;letter-spacing:0">Your design</h2>
+    <div id="s-has" hidden class="stack">
+      <div class="pvf" id="s-pvf" data-w="1200"><div class="pvf-in" id="s-in"></div></div>
+      <dl id="s-dl"></dl>
+      <p><a class="link small" id="s-edit" href="studio.html">Change it in the Studio</a></p>
+    </div>
+    <div id="s-none" class="stack">
+      <p class="muted">No design attached yet. That is fine, but if you would like to show us what you have in mind, build one first.</p>
+      <p><a class="btn btn-line btn-sm" href="studio.html">Open the Studio</a></p>
+    </div>
+  </aside>
+</div>
+
+</main>
+<footer class="footer on-ink">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack">
+        <a class="wordmark" href="index.html" aria-label="Zorvaris home">Zorvaris<i></i></a>
+        <p class="small" style="color:#c9cec9;max-width:38ch">Websites, domains and Microsoft 365 email for small businesses. Based in Greater Sudbury, Ontario.</p>
+        <p><a class="link" href="mailto:support@zorvaris.ca">support@zorvaris.ca</a></p>
+      </div>
+      <nav aria-label="Explore"><h2>Explore</h2><ul role="list"><li><a href="themes.html">Themes</a></li><li><a href="studio.html">Studio</a></li><li><a href="features.html">Features</a></li><li><a href="email.html">Email and domain</a></li></ul></nav>
+      <nav aria-label="Get started"><h2>Get started</h2><ul role="list"><li><a href="start.html">Start a project</a></li><li><a href="features.html#picker">Which site do I need?</a></li><li><a href="features.html#faq">Questions</a></li><li><a href="email.html#builder">Plan your mailboxes</a></li></ul></nav>
+    </div>
+    <div class="footer-legal">
+      <p>&copy; 2026 Zorvaris. All rights reserved.</p>
+      <p>Microsoft, Microsoft 365, Outlook, Teams, OneDrive, Word, Excel and PowerPoint are trademarks of the Microsoft group of companies. Zorvaris is an independent business and is not affiliated with, sponsored by or endorsed by Microsoft.</p>
+      <p>Websites shown in previews use sample business names, photos, reviews and prices for illustration only.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

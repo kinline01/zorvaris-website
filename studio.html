@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio | Zorvaris</title>
+<meta name="description" content="Simulate your website: pick a theme, colours, type and sections, then see it on desktop, tablet and phone.">
+<meta name="theme-color" content="#f3f4f0">
+<meta property="og:title" content="Studio | Zorvaris">
+<meta property="og:description" content="Simulate your website: pick a theme, colours, type and sections, then see it on desktop, tablet and phone.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&display=swap">
+<link rel="stylesheet" href="base.css?v=0ac34ec3">
+<link rel="stylesheet" href="style.css?v=14d2f27a">
+<link rel="stylesheet" href="preview.css?v=21791721">
+<script src="js/data.js?v=b6725f3b" defer></script>
+<script src="js/preview.js?v=b32ac01b" defer></script>
+<script src="js/ui.js?v=9cfba714" defer></script>
+<script src="js/studio.js?v=4b3f1e83" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="wordmark" href="index.html" aria-label="Zorvaris home">Zorvaris<i></i></a>
+    <nav class="nav" aria-label="Main"><span class="nav-glider" aria-hidden="true"></span><ul role="list"><li><a href="themes.html">Themes</a></li><li><a href="studio.html" aria-current="page">Studio</a></li><li><a href="features.html">Features</a></li><li><a href="email.html">Email and domain</a></li></ul></nav>
+    <div class="header-tools">
+      <div class="search" data-site-search role="search">
+        <div class="search-box"><button type="button" class="search-btn" aria-label="Search the site" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><input class="search-input" type="search" placeholder="Search themes, features, email" aria-label="Search the site" autocomplete="off"></div>
+        <div class="search-results" hidden></div>
+      </div>
+      <a class="btn btn-ink btn-sm cta" data-magnetic href="start.html"><span class="btn-label">Start a project</span></a>
+      <button type="button" class="btn-icon burger" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="nav-menu" class="menu menu-nav" hidden><a role="menuitem" href="index.html">Home</a><a role="menuitem" href="themes.html">Themes</a><a role="menuitem" href="studio.html" aria-current="page">Studio</a><a role="menuitem" href="features.html">Features</a><a role="menuitem" href="email.html">Email and domain</a><a role="menuitem" class="menu-cta" href="start.html">Start a project</a></div>
+<main id="main">
+<div class="wrap studio">
+  <div class="studio-head">
+    <div>
+      <h1>Studio</h1>
+      <p class="muted small">Change anything in the panel. The preview redraws as you go.</p>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-line btn-sm" id="surprise">Surprise me</button>
+      <button type="button" class="btn-icon" id="more" aria-label="More options"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+    </div>
+  </div>
+
+  <div class="stage-col">
+    <div class="stage-bar">
+      <div class="pills-scroll"><div class="pills" id="views" aria-label="What to preview">
+        <button class="pill" data-value="site" aria-checked="true">Website</button>
+        <button class="pill" data-value="search" aria-checked="false">Search listing</button>
+        <button class="pill" data-value="inbox" aria-checked="false">Inbox</button>
+        <button class="pill" data-value="sig" aria-checked="false">Signature</button>
+      </div></div>
+      <span class="grow"></span>
+      <div class="pills" id="devices" aria-label="Screen size">
+        <button class="pill" data-value="desktop" aria-checked="true">Desktop</button>
+        <button class="pill" data-value="tablet" aria-checked="false">Tablet</button>
+        <button class="pill" data-value="phone" aria-checked="false">Phone</button>
+        <button class="pill" data-value="both" aria-checked="false">Both</button>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="url">www.birchandlevel.ca</span></span></div>
+      <div class="stage-area" id="area">
+        <div class="device" id="device"><div class="pvf-in scrolls" id="frame"></div></div>
+        <div class="device-2" id="device2" hidden><div class="pvf-in scrolls" id="frame2"></div></div>
+      </div>
+    </div>
+    <div class="stage-foot">
+      <p class="sample-note">Sample names, photos, reviews and prices. Buttons and menus inside the preview work, so click around.</p>
+      <p class="sample-note" id="design-name"></p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-tabs"><div class="pills on-white" id="tabs" aria-label="Settings">
+      <button class="pill" data-value="basics" aria-checked="true">Basics</button>
+      <button class="pill" data-value="look" aria-checked="false">Look</button>
+      <button class="pill" data-value="sections" aria-checked="false">Sections</button>
+      <button class="pill" data-value="email" aria-checked="false">Email</button>
+    </div></div>
+
+    <div class="panel-body" data-tab="basics">
+      <div class="field"><label for="f-name">Business name</label><input class="input" id="f-name" type="text" maxlength="40" placeholder="e.g. Northside Plumbing" autocomplete="off"></div>
+      <div class="group"><div class="label">What kind of business?</div><div class="opt-grid" id="o-industry" role="radiogroup" aria-label="Kind of business"></div></div>
+      <div class="field"><label for="f-domain">Domain you would like</label><input class="input" id="f-domain" type="text" maxlength="50" placeholder="yourbusiness.ca" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="hint">Leave it blank and we will make one from your name. Availability is checked when we quote.</span></div>
+      <div class="group"><div class="label">Start from a theme</div><div class="opt-grid" id="o-theme" role="radiogroup" aria-label="Theme"></div></div>
+    </div>
+
+    <div class="panel-body" data-tab="look" hidden>
+      <div class="group"><div class="label">Layout</div><div class="opt-grid" id="o-layout" role="radiogroup" aria-label="Layout" style="grid-template-columns:repeat(3,1fr)"></div></div>
+      <div class="group"><div class="label">Colours <span id="pal-name"></span></div><div class="swatches" id="o-palette" role="radiogroup" aria-label="Colour palette"></div>
+        <label class="color-row"><input type="color" class="color-input" id="f-accent" value="#2447e0" aria-label="Pick your own accent colour"><span>Or pick your own brand colour</span></label></div>
+      <label class="tgl-row" style="border:0;padding:0"><span class="t">Dark version<small>Light text on a dark background</small></span><button type="button" class="tgl" role="switch" aria-checked="false" id="t-dark" aria-label="Dark version"><span class="tgl-knob"></span></button></label>
+      <div class="group"><div class="label">Type</div><div class="opt-grid" id="o-font" role="radiogroup" aria-label="Type style" style="grid-template-columns:repeat(3,1fr)"></div></div>
+      <div class="group"><div class="label">Corners</div><div class="pills on-white" id="o-radius" aria-label="Corner style">
+        <button class="pill" data-value="sharp" aria-checked="false">Square</button>
+        <button class="pill" data-value="soft" aria-checked="true">Soft</button>
+        <button class="pill" data-value="round" aria-checked="false">Round</button>
+      </div></div>
+    </div>
+
+    <div class="panel-body" data-tab="sections" hidden>
+      <div class="group"><div class="label">Sections on the page <span id="sec-count"></span></div><div id="o-sections"></div></div>
+      <div class="group"><div class="label">Extras</div><div id="o-extras"></div></div>
+    </div>
+
+    <div class="panel-body" data-tab="email" hidden>
+      <div class="field">
+        <label for="f-boxes">Mailboxes</label>
+        <div class="meter"><output id="boxes-out" for="f-boxes">5</output><span class="muted">of up to 300</span></div>
+        <input class="range" id="f-boxes" type="range" min="1" max="300" value="5">
+      </div>
+      <div class="field"><label for="f-team">Who is on the team?</label><input class="input" id="f-team" type="text" placeholder="Jordan, Priya, Sam" autocomplete="off"><span class="hint">First names, separated by commas. We turn them into addresses.</span></div>
+      <ul class="addr-list" id="addr" role="list"></ul>
+      <button type="button" class="btn btn-line btn-sm" id="show-inbox">Show the inbox preview</button>
+    </div>
+
+    <div class="panel-foot">
+      <button type="button" class="btn btn-lime" id="send">Send me this design <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="button" class="btn btn-line btn-sm hold" id="reset" data-hold="1000" data-holding="Keep holding" data-done="Reset"><span class="hold-fill" aria-hidden="true"></span><svg class="hold-ring" viewBox="0 0 18 18" aria-hidden="true"><circle class="trk" cx="9" cy="9" r="7"/><circle class="prg" cx="9" cy="9" r="7"/></svg><span class="hold-label">Hold to start over</span></button>
+    </div>
+  </div>
+</div>
+<div id="more-menu" hidden>
+  <button type="button" role="menuitem" data-action="copy">Copy a link to this design</button>
+  <button type="button" role="menuitem" data-action="dark">Switch light and dark</button>
+  <button type="button" role="menuitem" data-action="phone">See it on a phone</button>
+  <button type="button" role="menuitem" data-action="all">Turn every section on</button>
+  <hr>
+  <a role="menuitem" href="themes.html">Browse all themes</a>
+</div>
+
+</main>
+<footer class="footer on-ink">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack">
+        <a class="wordmark" href="index.html" aria-label="Zorvaris home">Zorvaris<i></i></a>
+        <p class="small" style="color:#c9cec9;max-width:38ch">Websites, domains and Microsoft 365 email for small businesses. Based in Greater Sudbury, Ontario.</p>
+        <p><a class="link" href="mailto:support@zorvaris.ca">support@zorvaris.ca</a></p>
+      </div>
+      <nav aria-label="Explore"><h2>Explore</h2><ul role="list"><li><a href="themes.html">Themes</a></li><li><a href="studio.html">Studio</a></li><li><a href="features.html">Features</a></li><li><a href="email.html">Email and domain</a></li></ul></nav>
+      <nav aria-label="Get started"><h2>Get started</h2><ul role="list"><li><a href="start.html">Start a project</a></li><li><a href="features.html#picker">Which site do I need?</a></li><li><a href="features.html#faq">Questions</a></li><li><a href="email.html#builder">Plan your mailboxes</a></li></ul></nav>
+    </div>
+    <div class="footer-legal">
+      <p>&copy; 2026 Zorvaris. All rights reserved.</p>
+      <p>Microsoft, Microsoft 365, Outlook, Teams, OneDrive, Word, Excel and PowerPoint are trademarks of the Microsoft group of companies. Zorvaris is an independent business and is not affiliated with, sponsored by or endorsed by Microsoft.</p>
+      <p>Websites shown in previews use sample business names, photos, reviews and prices for illustration only.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
