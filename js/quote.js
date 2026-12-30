@@ -2,7 +2,7 @@
 (function () {
   const ZV = window.ZV, $ = ZV.$, $$ = ZV.$$;
   const TO = 'support@zorvaris.ca';
-  const KEY = ''; // form delivery key; while empty the request opens in the visitor's email app
+  const KEY = '73c801c2-da22-4be2-b863-3aa6af315b00'; // public form key; delivers to support@zorvaris.ca
   document.addEventListener('DOMContentLoaded', () => {
     const NEEDS = [['site', 'New website', 'Starting fresh'], ['redo', 'Redo my website', 'I have one already'], ['store', 'Online store', 'Products, cart, card payments'], ['booking', 'Scheduling', 'Bookings and reservations'], ['email', 'Business email', 'you@yourbusiness.ca'], ['move', 'Move my old email', 'Bring messages with me'], ['domain', 'A domain name', 'New, or connect mine'], ['unsure', 'Not sure yet', 'Help me figure it out']];
     const TEAM = [['1', 'Just me'], ['2 to 5', '2 to 5'], ['6 to 20', '6 to 20'], ['More than 20', 'More than 20'], ['None', 'No email needed']];
